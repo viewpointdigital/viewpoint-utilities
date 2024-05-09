@@ -5,6 +5,8 @@ namespace Viewpoint\ViewpointLogger;
 use Viewpoint\Singleton;
 
 /**
+ * Logger
+ * 
  * The logging class is the most known and praised use of the Singleton pattern.
  * In most cases, you need a single logging object that writes to a single log
  * file (control over shared resource). You also need a convenient way to access
