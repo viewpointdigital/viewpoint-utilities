@@ -37,7 +37,7 @@ class Logger extends Singleton {
 	 * @return void
 	 */
 	public function writeLog( string $message ): void {
-		$date = gmtdate( 'Y-m-d' );
+		$date = gmdate( 'Y-m-d H:i:s' );
 		fwrite( $this->fileHandle, "$date: $message\n" );
 	}
 
@@ -48,7 +48,7 @@ class Logger extends Singleton {
 	 * @return void
 	 */
 	public function querymonitorLog( string $message ): void {
-		$date = gmtdate( 'Y-m-d' );
+		$date = gmdate( 'Y-m-d H:i:s' );
 		do_action(
 			'qm/debug',
 			'{title}: {body}',
