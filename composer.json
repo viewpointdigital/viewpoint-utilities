@@ -4,7 +4,8 @@
     "type": "library",
     "autoload": {
         "psr-4": {
-            "Viewpoint\\ViewpointLogger\\": "src/"
+            "Viewpoint\\ViewpointLogger\\": "src/",
+            "Viewpoint\\": "src/"
         }
     },
     "authors": [
