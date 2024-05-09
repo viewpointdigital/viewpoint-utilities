@@ -1,6 +1,6 @@
 {
-    "name": "viewpoint/viewpoint-synced-posts",
-    "description": "Tools to sync data with a WordPress custom post type.",
+    "name": "viewpoint/viewpoint-logger",
+    "description": "Tools to log.",
     "type": "library",
     "autoload": {
         "psr-4": {
