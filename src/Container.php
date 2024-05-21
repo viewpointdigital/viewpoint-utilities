@@ -5,7 +5,7 @@
  * @package Viewpoint
  */
 
-namespace Viewpoint;
+namespace Viewpoint\Utilities;
 
 use Exception;
 use ReflectionException;

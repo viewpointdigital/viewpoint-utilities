@@ -1,11 +1,10 @@
 {
-    "name": "viewpoint/viewpoint-logger",
+    "name": "viewpoint/utilities",
     "description": "Tools to log.",
     "type": "library",
     "autoload": {
         "psr-4": {
-            "Viewpoint\\ViewpointLogger\\": "src/",
-            "Viewpoint\\": "src/"
+            "Viewpoint\\Utilities\\": "src/"
         }
     },
     "authors": [

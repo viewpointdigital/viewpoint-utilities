@@ -1,6 +1,6 @@
 <?php
 
-namespace Viewpoint;
+namespace Viewpoint\Utilities;
 
 /**
  * If you need to support several types of Singletons in your app, you can
