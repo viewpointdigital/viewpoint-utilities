@@ -1,5 +1,5 @@
 {
-    "name": "viewpoint/utilities",
+    "name": "viewpoint/viewpoint-utilities",
     "description": "Tools to log.",
     "type": "library",
     "autoload": {
