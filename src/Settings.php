@@ -80,4 +80,50 @@ class Settings {
 			);
 		}
 	}
+
+	/**
+	 * Add metabox to settings page.
+	 *
+	 * @param string   $slug   Metabox slug.
+	 * @param string   $title  Metabox title.
+	 * @param callable $render Render metabox content.
+	 * @return void
+	 */
+	public function addMetabox( string $slug, string $title, callable $render ) {
+		// Add sync metabox to settings page.
+		add_action(
+			'acf/input/admin_head',
+			function () use ( $slug, $title, $render ) {
+				$current_screen = get_current_screen();
+				if ( $current_screen && 'settings_page_' . $this->slug === $current_screen->id ) {
+					add_meta_box( $slug, $title, $render, 'acf_options_page', 'normal' );
+				}
+			},
+			9999
+		);
+	}
+
+	/**
+	 * Render an admin notice.
+	 *
+	 * @param string                             $text Message to display. Wrap in `<p>` tag for nice formatting.
+	 * @param string{success|warning|error|info} $type Type of notice.
+	 * @return void
+	 */
+	public function renderNotice( $text, $type = 'success' ) {
+		ob_start();
+		?>
+		<div class="notice notice-<?php echo esc_attr( $type ); ?> is-dismissible">
+			<?php echo wp_kses_post( $text ); ?>
+		</div>
+		<?php
+		$html = ob_get_clean();
+
+		add_action(
+			'admin_notices',
+			function () use ( $html ) {
+				echo wp_kses_post( $html );
+			},
+		);
+	}
 }
