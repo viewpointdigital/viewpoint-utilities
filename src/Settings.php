@@ -18,12 +18,14 @@ class Settings {
 	 * @param string      $name        Settings page title. Name field group with same name to auto load and save.
 	 * @param string|null $acfJsonPath Path to acf-json save and load point.
 	 * @param string      $parentSlug  Slug of parent dashboard page.
+	 * @param string|null $capability  Slug of capability required to access settings page.
 	 */
 	public function __construct(
 		public string $slug,
 		public string $name,
 		public string|null $acfJsonPath = null,
 		public string $parentSlug = 'options-general.php',
+		public string|null $capability = null,
 	) {
 		if ( null === $acfJsonPath ) {
 			$basename          = basename( __FILE__ );
@@ -76,6 +78,7 @@ class Settings {
 					'menu_title'  => $this->name,
 					'menu_slug'   => $this->slug,
 					'parent_slug' => $this->parentSlug,
+					'capability'  => $this->capability,
 				]
 			);
 		}
