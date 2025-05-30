@@ -61,7 +61,7 @@ class Settings {
 	 * @return array
 	 */
 	public function saveAcfJson( $paths, $fieldGroupSettings ) {
-		if ( $fieldGroupSettings['title'] === $this->name ) {
+		if ( isset( $fieldGroupSettings['title'] ) && $fieldGroupSettings['title'] === $this->name ) {
 			$paths = [ $this->acfJsonPath ];
 		}
 		return $paths;
